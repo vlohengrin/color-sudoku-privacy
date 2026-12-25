@@ -20,7 +20,7 @@
 
 <section id="ko">
 <h2>한국어</h2>
-<p>미니게임 클럽: 두뇌 퍼즐 10종은 회원가입이나 로그인이 없는 게임입니다. 개발자는 이름·이메일·연락처·사진·위치 등 개인정보를 직접 수집·저장·공유하지 않습니다. 광고를 없애는 앱 내 결제(광고 제거)는 현재 판매하지 않습니다. 이전에 구매한 내역은 Google Play를 통해 확인합니다. 결제는 Google Play가 처리하며, 개발자는 카드 번호 등 결제 정보를 받거나 저장하지 않습니다.</p>
+<p>미니게임 클럽: 두뇌 퍼즐 10종은 회원가입이나 로그인이 없는 게임입니다. 선택 기능인 랭킹에 참가하지 않으면 개발자는 이름·이메일·연락처·사진·위치 등 개인정보를 직접 수집·저장·공유하지 않습니다. 랭킹에 참가한 경우에만 아래 '랭킹(선택 기능)'에 적은 정보를 개발자의 서버에서 처리합니다. 광고를 없애는 앱 내 결제(광고 제거)는 현재 판매하지 않습니다. 이전에 구매한 내역은 Google Play를 통해 확인합니다. 결제는 Google Play가 처리하며, 개발자는 카드 번호 등 결제 정보를 받거나 저장하지 않습니다.</p>
 <h3>광고 (Google AdMob)</h3>
 <p>Android 앱은 Google AdMob 배너 광고를 표시하며, 보상형 광고(이용자가 직접 선택할 때만)를 표시할 수 있습니다. 광고를 보여 주고 성과를 측정하기 위해 Google이 기기의 광고 ID, IP 주소, 기기·앱 정보, 광고 상호작용 정보 등을 수집·처리할 수 있으며, 이는 Google의 정책에 따라 처리됩니다.</p>
 <ul>
@@ -28,7 +28,18 @@
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 사이트 또는 앱에서 Google이 정보를 사용하는 방식</a></li>
 </ul>
 <p>광고 ID 재설정이나 맞춤 광고 해제는 Android 기기 설정(설정 &gt; Google &gt; 광고, 또는 설정 &gt; 개인정보 보호 &gt; 광고)에서 할 수 있습니다.</p>
-<p>게임 기록(최고 기록)은 사용하는 기기 안에만 저장되며, 앱을 삭제하면 함께 지워집니다.</p>
+<p>게임 기록(최고 기록)은 기본적으로 사용하는 기기 안에만 저장되며, 앱을 삭제하면 함께 지워집니다. 랭킹에 참가한 경우의 기록은 아래 내용대로 서버에도 저장됩니다.</p>
+<h3>랭킹 (선택 기능)</h3>
+<p>다른 이용자와 점수를 견주는 랭킹 기능은 랭킹을 지원하는 버전의 앱에서 쓸 수 있습니다. 참가하지 않아도 게임을 그대로 즐길 수 있으며, 참가하기 전에는 앱이 랭킹 서버에 접속하지 않고 아무것도 보내지 않습니다.</p>
+<ul>
+<li><strong>참가하면 처리하는 정보:</strong> 참가할 때 앱이 만든 무작위 식별자(광고 ID·Android ID·Google 계정과 무관), 서버가 만든 익명 이름 5자, 국가 코드, 게임별 최고 점수 또는 누적 횟수. 국가는 접속 위치(IP 주소 기반)로 서버가 정하므로 VPN 등을 쓰면 실제와 다를 수 있습니다.</li>
+<li><strong>공개되는 정보:</strong> 익명 이름, 국가, 점수(횟수)는 다른 이용자의 순위표에 공개됩니다. 이름·이메일·정확한 위치는 받지 않으며, 앱은 위치 권한을 쓰지 않습니다.</li>
+<li><strong>IP 주소:</strong> 랭킹 기록에 IP 주소를 저장하지 않습니다. 계정을 한꺼번에 많이 만드는 것을 막기 위해 IP 주소를 변환한 값(해시)을 서버 메모리에 최대 2일 둡니다. 서버와 Cloudflare의 접속 기록에는 IP 주소가 남을 수 있습니다.</li>
+<li><strong>이용 목적:</strong> 순위 표시와 부정 기록 방지. 광고나 이용 통계에 쓰지 않으며 판매하지 않습니다.</li>
+<li><strong>서버와 전송:</strong> 서버는 개발자가 소유한 기기에서 운영하며, 앱과 서버 사이의 정보는 Cloudflare를 거쳐 암호화(HTTPS)되어 전송됩니다.</li>
+<li><strong>보관 기간:</strong> 마지막으로 랭킹을 이용한 날(점수 전송, 순위표 열기, 참가 설정 변경)부터 12개월(366일)이 지나면 다음 정리 때 순위 기록과 익명 이름을 자동으로 지웁니다. 랭킹에만 쓰인 익명 계정은 계정도 함께 지웁니다. 암호화한 백업에는 삭제 뒤 최대 14일 동안 남을 수 있습니다.</li>
+<li><strong>삭제 방법:</strong> 앱의 랭킹 화면에서 '그만두고 내 기록 지우기'를 누르면 서버의 순위 기록을 지우고, 랭킹에만 쓰인 익명 계정과 익명 이름도 지웁니다. 앱만 삭제하면 서버의 기록은 위 보관 기간이 지난 뒤 지워집니다. 앱 없이 삭제를 요청하려면 아래 문의처로 익명 이름을 알려 주세요.</li>
+</ul>
 <h3>이용 통계 (Google Analytics for Firebase)</h3>
 <p>게임을 개선하기 위해 Android 앱은 Google Analytics for Firebase로 이용 통계를 수집할 수 있습니다. 수집 항목은 앱 실행, 어떤 게임을 시작·종료했는지, 플레이 시간, 2D/3D 화면 구분, 기기 종류·OS 버전·대략적 지역(국가), 앱 인스턴스 ID(앱 설치를 구분하는 식별자)입니다. 이름·이메일 등은 보내지 않습니다.</p>
 <p>유럽 경제 지역(EEA)·영국·스위스에서는 동의 화면에서 동의한 경우에만 수집하며, 앱의 개인정보 설정 버튼에서 언제든 동의를 거부하거나 바꿀 수 있습니다. 그 밖의 지역에서는 별도 동의 화면 없이 수집될 수 있습니다. 데이터는 Google이 처리하며 최대 14개월 보관됩니다.</p>
@@ -43,7 +54,7 @@
 
 <section id="en">
 <h2>English</h2>
-<p>Mini Game Club: Puzzle 10 has no account or login. We do not collect, store or share personal information such as your name, email address, contacts, photos or location ourselves. The in-app purchase to remove ads is not currently sold. Earlier purchases are checked through Google Play. Payments are processed by Google Play; we do not receive or store your payment details.</p>
+<p>Mini Game Club: Puzzle 10 has no account or login. Unless you join the optional ranking, we do not collect, store or share personal information such as your name, email address, contacts, photos or location ourselves. Only if you join the ranking do we process the information listed under "Ranking (optional)" below on our server. The in-app purchase to remove ads is not currently sold. Earlier purchases are checked through Google Play. Payments are processed by Google Play; we do not receive or store your payment details.</p>
 <h3>Advertising (Google AdMob)</h3>
 <p>The Android app shows banner ads, and may show rewarded ads (only when you choose to watch one), provided by Google AdMob. To show and measure ads, Google may collect and process information such as your device's advertising ID, IP address, device and app information, and ad interaction data, under its own policies:</p>
 <ul>
@@ -51,7 +62,18 @@
 <li><a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a></li>
 </ul>
 <p>You can reset your advertising ID or opt out of personalized ads in your Android device settings (Settings &gt; Google &gt; Ads, or Settings &gt; Privacy &gt; Ads).</p>
-<p>Game records (best score) is saved only on your device and is deleted when you uninstall the app.</p>
+<p>By default, game records (best scores) are saved only on your device and are deleted when you uninstall the app. If you join the ranking, those records are also stored on our server as described below.</p>
+<h3>Ranking (optional)</h3>
+<p>The ranking lets you compare scores with other players in versions of the app that support it. You can play without joining, and before you join the app does not connect to the ranking server or send it anything.</p>
+<ul>
+<li><strong>What we process if you join:</strong> a random identifier the app creates when you join (unrelated to your advertising ID, Android ID or Google account), a 5-character anonymous name made by the server, a country code, and your best score or count per game. The server sets the country from your connection location (based on your IP address), so it may be wrong if you use a VPN.</li>
+<li><strong>What is public:</strong> your anonymous name, country and scores (counts) are shown to other players on the ranking boards. We do not receive your name, email address or precise location, and the app does not use the location permission.</li>
+<li><strong>IP address:</strong> we do not store IP addresses in ranking records. To prevent mass account creation, a value derived from the IP address (a hash) is kept in the server's memory for up to 2 days. Server and Cloudflare access logs may contain IP addresses.</li>
+<li><strong>Purpose:</strong> showing rankings and preventing cheating. We do not use this information for ads or usage statistics, and we do not sell it.</li>
+<li><strong>Server and transfer:</strong> the server runs on a device owned by the developer. Data between the app and the server is encrypted in transit (HTTPS) and relayed by Cloudflare.</li>
+<li><strong>Retention:</strong> once 12 months (366 days) have passed since you last used the ranking (sending a score, opening the ranking board or changing your participation), your ranking records and anonymous name are deleted automatically at the next cleanup. An anonymous account used only for the ranking is deleted as well. Encrypted backups may keep the data for up to 14 days after deletion.</li>
+<li><strong>How to delete:</strong> tap "Leave and erase my records" on the ranking screen in the app. This deletes your ranking records from the server, together with the anonymous account and name if they were used only for the ranking. If you only uninstall the app, the server records are deleted after the retention period above. To request deletion without the app, contact us at the address below with your anonymous name.</li>
+</ul>
 <h3>Usage statistics (Google Analytics for Firebase)</h3>
 <p>To improve the games, the Android app may collect usage statistics with Google Analytics for Firebase: app opens, which game was started or finished, play time, the 2D/3D view, device model, OS version, approximate region (country) and an app instance ID (an identifier for this installation of the app). We do not send your name or email address.</p>
 <p>In the EEA, the UK and Switzerland this is collected only if you agree on the consent screen, and you can refuse or change your choice at any time from the privacy settings button in the app. In other regions it may be collected without a separate consent screen. The data is processed by Google and kept for up to 14 months.</p>
@@ -66,7 +88,7 @@
 
 <section id="ja">
 <h2>日本語</h2>
-<p>ミニゲームクラブ: 脳トレパズル10種 はアカウント登録やログインが不要です。当方がお名前、メールアドレス、連絡先、写真、位置情報などの個人情報を収集、保存、共有することはありません。広告を削除するアプリ内課金は現在販売していません。過去の購入は Google Play を通じて確認します。決済は Google Play が処理し、当方がカード番号などの決済情報を受け取ったり保存したりすることはありません。</p>
+<p>ミニゲームクラブ: 脳トレパズル10種 はアカウント登録やログインが不要です。任意機能のランキングに参加しない限り、当方がお名前、メールアドレス、連絡先、写真、位置情報などの個人情報を収集、保存、共有することはありません。ランキングに参加した場合に限り、下記「ランキング（任意）」に記載の情報を当方のサーバーで取り扱います。広告を削除するアプリ内課金は現在販売していません。過去の購入は Google Play を通じて確認します。決済は Google Play が処理し、当方がカード番号などの決済情報を受け取ったり保存したりすることはありません。</p>
 <h3>広告（Google AdMob）</h3>
 <p>Android アプリは Google AdMob によるバナー広告を表示します。また、利用者が選んだときだけ再生されるリワード広告を表示する場合があります。広告の表示と効果測定のため、Google が広告 ID、IP アドレス、端末やアプリの情報、広告の操作情報などを収集・処理する場合があります。これらは Google のポリシーに基づいて取り扱われます。</p>
 <ul>
@@ -74,7 +96,18 @@
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a></li>
 </ul>
 <p>広告 ID のリセットやパーソナライズ広告のオプトアウトは、Android 端末の設定（設定 &gt; Google &gt; 広告、または 設定 &gt; プライバシー &gt; 広告）から行えます。</p>
-<p>ゲームの記録（最高記録）はお使いの端末内にのみ保存され、アプリを削除すると一緒に消去されます。</p>
+<p>ゲームの記録（最高記録）は、原則としてお使いの端末内にのみ保存され、アプリを削除すると一緒に消去されます。ランキングに参加した場合の記録は、下記のとおりサーバーにも保存されます。</p>
+<h3>ランキング（任意）</h3>
+<p>ほかの利用者とスコアを比べるランキング機能は、対応バージョンのアプリで利用できます。参加しなくてもゲームはそのまま遊べます。参加するまで、アプリがランキングサーバーに接続したり、情報を送信したりすることはありません。</p>
+<ul>
+<li><strong>参加した場合に取り扱う情報:</strong> 参加時にアプリが作成するランダムな識別子（広告 ID・Android ID・Google アカウントとは無関係）、サーバーが作成する 5 文字の匿名の名前、国コード、ゲームごとの最高スコアまたは累計回数。国は接続元の位置（IP アドレスに基づく）からサーバーが判定するため、VPN などを使うと実際と異なる場合があります。</li>
+<li><strong>公開される情報:</strong> 匿名の名前、国、スコア（回数）は、ほかの利用者のランキング表に公開されます。お名前、メールアドレス、正確な位置情報は受け取りません。アプリは位置情報の権限を使用しません。</li>
+<li><strong>IP アドレス:</strong> ランキングの記録に IP アドレスは保存しません。アカウントの大量作成を防ぐため、IP アドレスを変換した値（ハッシュ）をサーバーのメモリーに最長 2 日間保持します。サーバーと Cloudflare のアクセス記録には IP アドレスが残る場合があります。</li>
+<li><strong>利用目的:</strong> 順位の表示と不正な記録の防止。広告や利用統計には使用せず、販売もしません。</li>
+<li><strong>サーバーと通信:</strong> サーバーは当方が所有する機器で運用しています。アプリとサーバー間の情報は、Cloudflare を経由し暗号化（HTTPS）して送信されます。</li>
+<li><strong>保存期間:</strong> 最後にランキングを利用した日（スコアの送信、ランキング表の表示、参加設定の変更）から 12 か月（366 日）が過ぎると、次回の整理時に順位の記録と匿名の名前を自動的に削除します。ランキングだけに使われた匿名アカウントは、アカウントも削除します。暗号化したバックアップには、削除後も最長 14 日間残る場合があります。</li>
+<li><strong>削除方法:</strong> アプリのランキング画面で「やめて記録を削除」を押すと、サーバーの順位の記録を削除し、ランキングだけに使われた匿名アカウントと匿名の名前も削除します。アプリを削除しただけの場合、サーバーの記録は上記の保存期間が過ぎた後に削除されます。アプリを使わずに削除を依頼する場合は、下記のお問い合わせ先に匿名の名前をお知らせください。</li>
+</ul>
 <h3>利用統計（Google Analytics for Firebase）</h3>
 <p>ゲーム改善のため、Android アプリは Google Analytics for Firebase で利用統計を収集する場合があります。収集するのは、アプリの起動、どのゲームを開始・終了したか、プレイ時間、2D/3D 表示の区分、端末の機種・OS バージョン・おおよその地域（国）、アプリ インスタンス ID（アプリのインストールを区別する識別子）です。お名前やメールアドレスは送信しません。</p>
 <p>欧州経済領域（EEA）・英国・スイスでは同意画面で同意した場合にのみ収集し、アプリのプライバシー設定ボタンからいつでも拒否・変更できます。その他の地域では、個別の同意画面なしで収集される場合があります。データは Google が処理し、最長 14 か月保存されます。</p>
